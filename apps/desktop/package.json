@@ -1,7 +1,7 @@
 {
   "name": "@lc/desktop",
   "productName": "梦幻里程",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "description": "梦幻里程 - 单机离线版桌面客户端",
