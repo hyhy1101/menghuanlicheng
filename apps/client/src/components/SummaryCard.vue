@@ -62,11 +62,13 @@ function close() {
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 16px;
   z-index: 100;
 }
 .card {
   position: relative;
   width: 440px;
+  max-width: 100%;
   background: var(--surface-card);
   border: 0;
   border-radius: var(--radius-card);

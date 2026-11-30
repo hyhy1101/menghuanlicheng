@@ -1035,6 +1035,7 @@ onBeforeUnmount(() => {
 .header {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 16px;
   padding: 12px 24px;
   background: linear-gradient(180deg, color-mix(in srgb, var(--bg-panel) 85%, transparent), color-mix(in srgb, var(--bg-panel) 55%, transparent));
@@ -1869,5 +1870,73 @@ onBeforeUnmount(() => {
   background: var(--bg-raised);
   color: var(--text-secondary);
   font-size: 13px;
+}
+
+/* ============================================================================
+   响应式：记录页
+
+   16:9 窗口宽度足够时保持左右两栏；窗口收窄先压缩头部与内边距，
+   跌破 980 后改为单栏纵向滚动，避免两栏各剩一条窄缝。
+   ============================================================================ */
+@media (max-width: 1200px) {
+  .header {
+    gap: 10px;
+    padding: 10px 16px;
+  }
+  .timer-value {
+    font-size: 20px;
+    min-width: 82px;
+  }
+  .btn-activity {
+    max-width: 168px;
+  }
+  .btn-activity span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .btn-ghost {
+    height: 38px;
+    padding: 0 14px;
+  }
+  .btn-end {
+    height: 38px;
+    padding: 0 16px;
+  }
+  .body {
+    gap: 12px;
+    padding: 16px;
+  }
+  .start-wrap {
+    padding: 16px;
+  }
+}
+@media (max-width: 980px) {
+  .record-page {
+    height: auto;
+    min-height: 100%;
+  }
+  .body {
+    grid-template-columns: 1fr;
+    overflow: visible;
+  }
+  .gain-list {
+    max-height: 420px;
+  }
+  .quick-grid {
+    max-height: 340px;
+  }
+}
+@media (max-height: 760px) {
+  .body {
+    padding-top: 14px;
+    padding-bottom: 14px;
+  }
+  .card {
+    padding: 14px 16px;
+  }
+  .start-wrap {
+    padding: 14px;
+  }
 }
 </style>

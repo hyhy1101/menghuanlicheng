@@ -375,6 +375,7 @@ onMounted(async () => {
 
 <style scoped>
 .settings {
+  width: 100%;
   max-width: 900px;
   display: flex;
   flex-direction: column;
@@ -424,6 +425,7 @@ onMounted(async () => {
 .form-row {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 12px;
   margin-bottom: 12px;
 }
@@ -473,5 +475,35 @@ code {
   margin-bottom: 6px;
   color: var(--text-secondary);
   font-size: 12px;
+}
+
+/* ============================================================================
+   响应式：设置
+
+   版心随 16:9 大屏放宽到 1080；窄窗口里表单行改为上下排列，
+   输入控件不再被固定宽度挤出卡片。
+   ============================================================================ */
+@media (min-width: 1600px) {
+  .settings {
+    max-width: 1080px;
+  }
+}
+@media (max-width: 760px) {
+  .card {
+    padding: 14px 16px;
+  }
+  .form-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+  .label {
+    width: auto;
+  }
+  .form-row :deep(.el-input),
+  .form-row :deep(.el-select) {
+    width: 100% !important;
+    max-width: 100%;
+  }
 }
 </style>

@@ -1104,6 +1104,8 @@ h6 {
   border-radius: var(--radius-card);
   box-shadow: var(--elev-float);
   padding: 22px 24px 24px;
+  /* 16:9 小窗口下固定宽度的对话框不能超出视口 */
+  max-width: calc(100vw - 32px);
 }
 .el-dialog__header {
   padding: 0 0 14px;

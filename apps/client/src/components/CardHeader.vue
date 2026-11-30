@@ -25,13 +25,16 @@ defineProps<{ icon?: string }>()
   letter-spacing: var(--tracking-normal);
   margin-bottom: 12px;
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
+  gap: 8px 12px;
 }
 .title-with-icon {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  min-width: 0;
 }
 .title-with-icon svg {
   color: var(--accent-500);
@@ -39,5 +42,6 @@ defineProps<{ icon?: string }>()
 }
 .title-text {
   line-height: 1.2;
+  min-width: 0;
 }
 </style>

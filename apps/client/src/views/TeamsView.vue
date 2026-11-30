@@ -330,6 +330,7 @@ onMounted(load)
 
 <style scoped>
 .teams-page {
+  width: 100%;
   max-width: 1000px;
   margin: 0 auto;
   display: flex;
@@ -339,6 +340,7 @@ onMounted(load)
 .page-head {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 10px;
 }
 .page-head h2 {
@@ -585,6 +587,7 @@ onMounted(load)
 }
 .row {
   display: flex;
+  flex-wrap: wrap;
   gap: 12px;
 }
 .dlg-select {
@@ -593,5 +596,31 @@ onMounted(load)
 .server-hint {
   font-size: 12px;
   color: var(--text-muted);
+}
+
+/* ============================================================================
+   响应式：号组
+
+   卡片网格本身按 auto-fill 折行，这里补上 16:9 大屏的版心宽度与窄窗口下的
+   最小列宽，保证一屏内卡片数量随窗口自然变化。
+   ============================================================================ */
+@media (min-width: 1600px) {
+  .teams-page {
+    max-width: 1240px;
+  }
+}
+@media (max-width: 1080px) {
+  .team-grid {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .page-head {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .team-grid {
+    grid-template-columns: 1fr;
+  }
 }
 </style>

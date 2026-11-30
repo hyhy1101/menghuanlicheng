@@ -150,6 +150,7 @@ onMounted(async () => {
 
 <style scoped>
 .about {
+  width: 100%;
   max-width: 900px;
   display: flex;
   flex-direction: column;
@@ -186,7 +187,8 @@ onMounted(async () => {
 }
 .kv {
   display: flex;
-  gap: 14px;
+  flex-wrap: wrap;
+  gap: 8px 14px;
   font-size: 13px;
   margin-bottom: 8px;
   align-items: baseline;
@@ -205,6 +207,7 @@ onMounted(async () => {
 .update-row {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 12px;
   margin-top: 16px;
 }
@@ -236,5 +239,24 @@ code {
   font-size: 12px;
   text-align: center;
   padding: 12px 0;
+}
+
+/* ============================================================================
+   响应式：关于 / 备份
+
+   16:9 大屏放宽版心；窄窗口里键值对与更新操作折行，路径长串保持可换行。
+   ============================================================================ */
+@media (min-width: 1600px) {
+  .about {
+    max-width: 1080px;
+  }
+}
+@media (max-width: 760px) {
+  .card {
+    padding: 14px 16px;
+  }
+  .kv span {
+    width: 100%;
+  }
 }
 </style>

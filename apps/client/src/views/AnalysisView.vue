@@ -257,6 +257,7 @@ onMounted(() => {
 
 <style scoped>
 .analysis-page {
+  width: 100%;
   max-width: 900px;
   margin: 0 auto;
   display: flex;
@@ -392,5 +393,26 @@ onMounted(() => {
 .type-tag.daily {
   --el-tag-bg-color: rgb(var(--positive-rgb) / 0.14);
   --el-tag-text-color: var(--positive);
+}
+
+/* ============================================================================
+   响应式：分析
+
+   16:9 大屏放宽版心，让两张横向条形图有更长的基线；窄窗口里卡片标题行
+   与工具条自然折行（CardHeader 已允许 wrap）。
+   ============================================================================ */
+@media (min-width: 1600px) {
+  .analysis-page {
+    max-width: 1180px;
+  }
+}
+@media (max-width: 760px) {
+  .compare-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .card {
+    padding: 14px;
+  }
 }
 </style>

@@ -94,6 +94,7 @@ onMounted(() => {
           :key="n.path"
           class="nav-item"
           :class="{ on: route.path === n.path }"
+          :title="n.label"
           @click="router.push(n.path)"
         >
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -482,11 +483,13 @@ html.dark .nav-item.on {
   border-color: var(--text-primary);
   box-shadow: 0 0 0 3px rgb(var(--accent-rgb) / 0.3);
 }
-/* 新拟物的两套阴影不能贴太近，内容区留出比原来更大的呼吸边 */
+/* 新拟物的两套阴影不能贴太近，内容区留出比原来更大的呼吸边。
+   内边距随窗口宽度/高度收缩，16:9 的矮窗口里把纵向空间让给内容。 */
 .content {
   flex: 1;
+  min-height: 0;
   overflow: auto;
-  padding: 28px 32px 32px;
+  padding: clamp(16px, 2.2vw, 32px) clamp(16px, 2.5vw, 32px) clamp(20px, 2.2vw, 32px);
 }
 
 /* ===== 主题设置面板：界面风格切换（两种风格下都要好看） ===== */
@@ -1006,6 +1009,75 @@ html[data-style='playful'] .theme-hint {
   html[data-style='playful'] .btn-record:active {
     transition: none;
     transform: none;
+  }
+}
+
+/* ============================================================================
+   响应式：顶栏与内容区
+
+   桌面窗口宽度从 1080（最小值）到 16:9 全屏都可能出现，顶栏按剩余空间依次
+   退让：日期 → logo 副标题 → 导航文字，主行动按钮与用户区始终保留。
+   高度低于 760px（常见 16:9 窗口）时，顶栏与内容区一起收紧纵向留白。
+   ============================================================================ */
+@media (max-width: 1200px) {
+  .topbar {
+    padding: 0 14px;
+    gap: 8px;
+  }
+  .logo {
+    padding-right: 10px;
+  }
+  .nav {
+    gap: 5px;
+  }
+  .nav-item {
+    padding: 8px 10px 10px;
+    font-size: 12.5px;
+  }
+  .date {
+    display: none;
+  }
+  .user-name {
+    max-width: 84px;
+  }
+}
+@media (max-width: 1080px) {
+  .logo-sub {
+    display: none;
+  }
+  .nav-item {
+    gap: 5px;
+    padding: 8px 8px 10px;
+  }
+  .btn-record {
+    padding: 0 14px;
+  }
+}
+/* 再窄就只留图标（title 提供文字提示），把宽度让给主行动 */
+@media (max-width: 960px) {
+  .logo {
+    padding-right: 4px;
+  }
+  .logo-text {
+    display: none;
+  }
+  .nav-item span {
+    display: none;
+  }
+  .nav-item {
+    padding: 9px 11px;
+  }
+  .user-name {
+    display: none;
+  }
+}
+@media (max-height: 760px) {
+  .topbar {
+    height: 56px;
+  }
+  .content {
+    padding-top: 16px;
+    padding-bottom: 20px;
   }
 }
 </style>

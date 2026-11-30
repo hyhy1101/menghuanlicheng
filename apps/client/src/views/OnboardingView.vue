@@ -177,9 +177,10 @@ async function finish() {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 32px;
+  padding: clamp(16px, 4vw, 32px);
   position: relative;
   z-index: 1;
+  overflow: auto;
 }
 .panel {
   width: 640px;
@@ -188,7 +189,7 @@ async function finish() {
   border: 0;
   border-radius: var(--radius-card);
   box-shadow: var(--elev-float);
-  padding: 32px 36px 28px;
+  padding: clamp(20px, 3vw, 32px) clamp(20px, 3.4vw, 36px) 28px;
 }
 .brand {
   display: flex;
@@ -248,6 +249,15 @@ h1 {
   grid-template-columns: 1.2fr 1fr 140px auto;
   gap: 8px;
   margin-bottom: 8px;
+}
+/* 窄窗口：三档输入排成两行，删除按钮跟最后一行；16:9 大屏保持一行 */
+@media (max-width: 720px) {
+  .role-row {
+    grid-template-columns: 1fr 1fr;
+  }
+  .role-row > :nth-child(3) {
+    grid-column: 1 / 2;
+  }
 }
 .actions {
   margin-top: auto;

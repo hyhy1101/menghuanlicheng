@@ -256,20 +256,22 @@ onMounted(async () => {
           <span class="hint">从所选日期起 7 天</span>
         </div>
 
-        <div v-loading="loading" class="timeline">
-          <div v-for="d in weekDays" :key="d.date" class="day-col" :class="{ today: isToday(d.date) }">
-            <div class="day-head">
-              <span class="week">{{ d.week }}</span>
-              <span v-if="isToday(d.date)" class="today-tag">今天</span>
-              <span class="date">{{ d.label }}</span>
-            </div>
-            <div class="day-body">
-              <div v-for="o in occOf(d.date)" :key="`${o.sourceId}-${o.start}`" class="occ">
-                <div class="occ-time">{{ timeText(o) }}</div>
-                <div class="occ-name">{{ o.sourceName }}</div>
-                <div class="occ-type">{{ TYPE_LABEL[o.sourceType] }}</div>
+        <div class="timeline-scroll">
+          <div v-loading="loading" class="timeline">
+            <div v-for="d in weekDays" :key="d.date" class="day-col" :class="{ today: isToday(d.date) }">
+              <div class="day-head">
+                <span class="week">{{ d.week }}</span>
+                <span v-if="isToday(d.date)" class="today-tag">今天</span>
+                <span class="date">{{ d.label }}</span>
               </div>
-              <div v-if="!occOf(d.date).length" class="empty">无安排</div>
+              <div class="day-body">
+                <div v-for="o in occOf(d.date)" :key="`${o.sourceId}-${o.start}`" class="occ">
+                  <div class="occ-time">{{ timeText(o) }}</div>
+                  <div class="occ-name">{{ o.sourceName }}</div>
+                  <div class="occ-type">{{ TYPE_LABEL[o.sourceType] }}</div>
+                </div>
+                <div v-if="!occOf(d.date).length" class="empty">无安排</div>
+              </div>
             </div>
           </div>
         </div>
@@ -401,6 +403,7 @@ onMounted(async () => {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 16px;
 }
 h2 {
@@ -416,6 +419,7 @@ h2 {
 .week-nav {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 10px;
   margin-bottom: 14px;
 }
@@ -428,6 +432,12 @@ h2 {
   grid-template-columns: repeat(7, minmax(120px, 1fr));
   gap: 10px;
   min-height: 300px;
+  /* 七列并排有最小可读宽度；窗口更窄时由外层横向滚动，而不是把一天挤成一条 */
+  min-width: 860px;
+}
+.timeline-scroll {
+  overflow-x: auto;
+  padding-bottom: 4px;
 }
 .day-col {
   background: var(--surface-card);
@@ -519,6 +529,7 @@ h2 {
 .toolbar {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 12px;
   margin-bottom: 12px;
 }
@@ -551,5 +562,24 @@ h2 {
 }
 .at-start {
   margin-left: 14px;
+}
+
+/* ============================================================================
+   响应式：活动
+
+   16:9 大屏上七列时间表自然拉宽；窄窗口里页头、周切换与工具栏折行，
+   时间表保底 860px 并横向滚动，活动维护表格由 el-table 自行收缩。
+   ============================================================================ */
+@media (max-width: 760px) {
+  .page-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .timeline {
+    min-width: 760px;
+  }
+  .day-head {
+    padding: 8px 10px;
+  }
 }
 </style>

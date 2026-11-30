@@ -402,11 +402,13 @@ onMounted(async () => {
   display: flex;
   flex-direction: column;
   gap: 14px;
+  width: 100%;
 }
 .page-head {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 16px;
 }
 h2 {
@@ -420,11 +422,13 @@ h2 {
 }
 .head-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 10px;
 }
 .toolbar {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 10px;
 }
 .count {
@@ -437,6 +441,8 @@ h2 {
   border-radius: var(--radius-card);
   box-shadow: var(--elev-raised);
   padding: 6px 10px;
+  /* 列总宽超过窗口时横向滚动，而不是把表格压扁 */
+  overflow-x: auto;
 }
 .icon {
   width: 34px;
@@ -473,5 +479,32 @@ h2 {
 }
 .pager {
   justify-content: flex-end;
+}
+
+/* ============================================================================
+   响应式：物品信息
+
+   16:9 大屏不必限制版心（表格越宽越好读）；窄窗口里页头与筛选条折行，
+   表格交给 .tbl-wrap 横向滚动。
+   ============================================================================ */
+@media (max-width: 760px) {
+  .page-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .toolbar :deep(.el-select),
+  .toolbar :deep(.el-input) {
+    width: 100% !important;
+  }
+  .count {
+    margin-left: 0;
+  }
+  .pager {
+    justify-content: center;
+  }
 }
 </style>

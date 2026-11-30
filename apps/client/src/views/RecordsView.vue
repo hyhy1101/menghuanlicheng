@@ -453,6 +453,7 @@ onMounted(presetToday)
 
 <style scoped>
 .records-page {
+  width: 100%;
   max-width: 980px;
   margin: 0 auto;
   display: flex;
@@ -554,6 +555,8 @@ onMounted(presetToday)
 /* ---- 分页 ---- */
 .pager {
   display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
   justify-content: flex-end;
   margin-top: 14px;
 }
@@ -671,5 +674,43 @@ onMounted(presetToday)
 }
 .detail-extra b {
   color: var(--text-primary);
+}
+
+/* ============================================================================
+   响应式：记录列表
+
+   版心随 16:9 大屏放宽；筛选控件在窄窗口里各占一行，
+   详情弹窗的六宫格汇总降到三列、再降到两列。
+   ============================================================================ */
+@media (min-width: 1600px) {
+  .records-page {
+    max-width: 1180px;
+  }
+}
+@media (max-width: 1080px) {
+  .detail-totals {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  /* 只有手机宽度才让筛选控件各占一行：桌面窄窗口里拉满会把日期框撑得异常长 */
+  .range-picker,
+  .kw-input {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+@media (max-width: 760px) {
+  .detail-totals {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .detail-head,
+  .detail-extra {
+    flex-direction: column;
+    gap: 6px;
+  }
+  .head-owner {
+    text-align: left;
+  }
 }
 </style>
