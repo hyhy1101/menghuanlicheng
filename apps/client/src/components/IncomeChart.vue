@@ -3,6 +3,7 @@ import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import * as echarts from 'echarts'
 import type { IncomeTrendPoint } from '@lc/shared'
 import { cssVar } from '../utils/theme'
+import { fmtWan } from '../utils/format'
 import { useThemeStore } from '../stores/theme'
 
 const props = defineProps<{ points: IncomeTrendPoint[] }>()
@@ -22,8 +23,6 @@ function render() {
     .filter(Boolean)
     .join(', ')
   const accent = (alpha: number) => `rgba(${accentRgb}, ${alpha})`
-  // 一条记录都没有时 echarts 会把 0 拆成好几档，刻度全显示「0万」；换成一个固定上限
-  const hasData = props.points.some((p) => p.totalIncome !== 0 || p.netIncome !== 0)
   const accent400 = cssVar('--accent-400')
   const accent500 = cssVar('--accent-500')
   const positive = cssVar('--positive')
@@ -48,8 +47,8 @@ function render() {
         const p = props.points[params[0].dataIndex]
         return [
           `<b style="color:${accent400}">${p.date}</b>`,
-          `总收益：<span style="color:${accent500};font-weight:600">${(p.totalIncome / 10000).toLocaleString()}万</span>`,
-          `净收益：<span style="color:${positive};font-weight:600">${(p.netIncome / 10000).toLocaleString()}万</span>`,
+          `总收益：<span style="color:${accent500};font-weight:600">${fmtWan(p.totalIncome)}万</span>`,
+          `净收益：<span style="color:${positive};font-weight:600">${fmtWan(p.netIncome)}万</span>`,
           `时长：${(p.durationMinutes / 60).toFixed(1)}h · ${p.recordCount}条记录`
         ].join('<br/>')
       }
@@ -71,11 +70,12 @@ function render() {
     },
     yAxis: {
       type: 'value',
-      ...(hasData ? {} : { min: 0, max: 10000, interval: 10000 }),
       axisLabel: {
         color: textMuted,
         fontSize: 11,
-        formatter: (v: number) => `${(v / 10000).toFixed(0)}万`
+        // 金额是整数「两」，统一换算成「万」并保留一位小数；
+        // 以前用 toFixed(0)，0.5 万这类小额刻度会全部显示成 0 万
+        formatter: (v: number) => `${fmtWan(v)}万`
       },
       splitLine: { lineStyle: { color: axisLine } }
     },

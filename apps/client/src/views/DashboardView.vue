@@ -20,6 +20,15 @@ const cycle = ref<'WEEK' | 'MONTH' | 'YEAR'>('MONTH')
 
 const today = formatLocalDate()
 
+// 周期内一条收益都没有时不画空坐标轴：ECharts 会对全 0 数据给出无意义的刻度
+const hasTrend = computed(() =>
+  trend.value.some((p) => p.totalIncome !== 0 || p.netIncome !== 0)
+)
+const trendEmptyText = computed(() => {
+  const label = cycle.value === 'WEEK' ? '本周' : cycle.value === 'MONTH' ? '本月' : '今年'
+  return `${label}暂无收益数据`
+})
+
 const nextActivity = computed(() => {
   const now = new Date()
   return (
@@ -169,7 +178,8 @@ onMounted(async () => {
           />
         </template>
       </CardHeader>
-      <IncomeChart :points="trend" />
+      <IncomeChart v-if="hasTrend" :points="trend" />
+      <el-empty v-else :description="trendEmptyText" :image-size="60" />
     </div>
 
     <div class="card">
@@ -201,6 +211,7 @@ onMounted(async () => {
   display: flex;
   flex-direction: column;
   gap: 16px;
+  width: 100%;
   max-width: 1200px;
   margin: 0 auto;
 }
@@ -326,7 +337,7 @@ onMounted(async () => {
   margin-bottom: 2px;
 }
 .hero-value {
-  font-size: 40px;
+  font-size: clamp(32px, 3vw, 40px);
   line-height: 1.15;
   font-weight: 600;
   letter-spacing: 0.5px;
@@ -447,5 +458,39 @@ onMounted(async () => {
 .quick-desc {
   font-size: 11px;
   color: var(--text-muted);
+}
+
+/* ============================================================================
+   响应式：主页
+
+   16:9 大窗口把 1200 的版心上限放宽，横向铺开两张概览卡；
+   窗口收窄时两栏先堆叠，四宫格数据与快捷入口降到两列，避免数字挤成两行。
+   ============================================================================ */
+@media (min-width: 1600px) {
+  .dashboard {
+    max-width: 1440px;
+  }
+}
+@media (max-width: 1080px) {
+  .top-grid {
+    grid-template-columns: 1fr;
+  }
+  .activity-card {
+    min-height: 240px;
+  }
+}
+@media (max-width: 900px) {
+  .stats4,
+  .quick-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-height: 760px) {
+  .activity-card {
+    min-height: 220px;
+  }
+  .quick {
+    height: 72px;
+  }
 }
 </style>
